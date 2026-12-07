@@ -34,7 +34,7 @@ The script compares alternative model distributions, evaluates model diagnostics
 
 The script requires the following files:
 1. "data/breeding_df.csv" <— Monarch breeding survey data, including larval counts, milkweed stem counts, observation dates, geographic coordinates, survey identifiers, ecoregions, and temperature variables.
-2. "data/grid_50km/grid_50km.shp" — Spatial grid shapefile used to define the projected coordinate reference system. Associated shapefile files (e.g., .shx, .dbf, .prj) are also required.
+2. "data/grid_50km/grid_50km.shp" <— Spatial grid shapefile used to define the projected coordinate reference system. Associated shapefile files (e.g., .shx, .dbf, .prj) are also required.
 
 H3 hexagonal grids are generated within the script and do not require separate input files.
 
