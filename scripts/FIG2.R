@@ -91,13 +91,13 @@ library(h3jsr)
 points_4326 <- st_transform(points, crs = 4326)
 
 # assign finest resolution directly from point coordinates
-points_4326$h3_res7 <- point_to_cell(points_4326, res = 7)  # ~ 26 km2
+points_4326$h3_res7 <- point_to_cell(points_4326, res = 7)  # ~ 5 km2
 
 # derive all coarser resolutions from res7 to guarantee perfect nesting
-points_4326$h3_res6 <- h3jsr::get_parent(points_4326$h3_res7, res = 6)  # ~ 91 km2
-points_4326$h3_res5 <- h3jsr::get_parent(points_4326$h3_res7, res = 5)  # ~ 252 km2
-points_4326$h3_res4 <- h3jsr::get_parent(points_4326$h3_res7, res = 4)  # ~ 737 km2
-points_4326$h3_res3 <- h3jsr::get_parent(points_4326$h3_res7, res = 3)  # ~ 737 km2
+points_4326$h3_res6 <- h3jsr::get_parent(points_4326$h3_res7, res = 6)  # ~ 36 km2
+points_4326$h3_res5 <- h3jsr::get_parent(points_4326$h3_res7, res = 5)  # ~ 250 km2
+points_4326$h3_res4 <- h3jsr::get_parent(points_4326$h3_res7, res = 4)  # ~ 1800 km2
+points_4326$h3_res3 <- h3jsr::get_parent(points_4326$h3_res7, res = 3)  # ~ 12,500 km2
 
 # # verify nesting 
 # cat("res7 nested in res6:", all(h3jsr::get_parent(points_4326$h3_res7, res = 6) == points_4326$h3_res6), "\n")
@@ -239,8 +239,8 @@ hex_summary <- bind_rows(
 hex_summary$resolution <- factor(
   hex_summary$resolution,
   levels = c("Res3", "Res4", "Res5", "Res6", "Res7"),
-  labels = c("12,500 km²","750 km²",
-    "250 km²","90 km²", "25 km²"))
+  labels = c("~12,500 km²","~1800 km²",
+    "~250 km²","~36 km²", "~5 km²"))
 
 hex_summary_plot<-ggplot(hex_summary,
        aes(x = log2(n_points))) +
@@ -471,11 +471,11 @@ re_comparison <- compare_re(m_pheno_lat, m_pheno_lat_max) %>%
   mutate(
     `Random effect` = recode(
       Group,
-      "hex_id_res7:hex_id_res6:hex_id_res5:hex_id_res4:hex_id_res3" = "25 km2 grid",
-      "hex_id_res6:hex_id_res5:hex_id_res4:hex_id_res3" = "90 km2 grid",
-      "hex_id_res5:hex_id_res4:hex_id_res3" = "250 km2 grid",
-      "hex_id_res4:hex_id_res3" = "750 km2 grid",
-      "hex_id_res3" = "12,500 km2 grid",
+      "hex_id_res7:hex_id_res6:hex_id_res5:hex_id_res4:hex_id_res3" = "~5 km2 grid",
+      "hex_id_res6:hex_id_res5:hex_id_res4:hex_id_res3" = "~36 km2 grid",
+      "hex_id_res5:hex_id_res4:hex_id_res3" = "~250 km2 grid",
+      "hex_id_res4:hex_id_res3" = "~1800 km2 grid",
+      "hex_id_res3" = "~12,500 km2 grid",
       "SurveyID" = "Survey ID",
       "Ecoregion" = "Ecoregion",
       "YearCollected" = "Year of sampling"
@@ -490,11 +490,11 @@ re_comparison <- compare_re(m_pheno_lat, m_pheno_lat_max) %>%
     `Random effect` = factor(
       `Random effect`,
       levels = c(
-        "25 km2 grid",
-        "90 km2 grid",
-        "250 km2 grid",
-        "750 km2 grid",
-        "12,500 km2 grid",
+        "~5 km2 grid",
+        "~36 km2 grid",
+        "~250 km2 grid",
+        "~1800 km2 grid",
+        "~12,500 km2 grid",
         "Survey ID",
         "Ecoregion",
         "Year of sampling"
@@ -576,7 +576,7 @@ re_df <- map_dfr(levels, function(x){
 re_df <- re_df %>%
   mutate(level = factor(level, levels = c("hex_id_res3","hex_id_res4",
         "hex_id_res5","hex_id_res6","hex_id_res7"),
-      labels = c("12,500 km2","750 km2","250 km2","90 km2", "25 km2")))
+      labels = c("~12,500 km2","~1800 km2","~250 km2","~36 km2", "~5 km2")))
 
 num_obs_vs_intercept <- ggplot(re_df, aes(n_obs, intercept)) +
   geom_jitter(
@@ -658,11 +658,11 @@ parts_stack <- tibble(
     "Year",
     "Ecoregion",
     "Survey",
-    "Hex 12,500 km²",
-    "Hex 750 km²",
-    "Hex 250 km²",
-    "Hex 90 km²",
-    "Hex 25 km²",
+    "Hex ~12,500 km²",
+    "Hex ~1800 km²",
+    "Hex ~250 km²",
+    "Hex ~936 km²",
+    "Hex ~5 km²",
     "Unexplained"),
   variance = c(
     r2_marginal,
@@ -681,11 +681,11 @@ parts_stack$component <- factor(parts_stack$component,
 
 # plot
 cols <- c(
-  "Hex 25 km²"     = "#67000D",
-  "Hex 90 km²"     = "#A50F15",
-  "Hex 250 km²"    = "#CB181D",
-  "Hex 750 km²"    = "#EF3B2C",
-  "Hex 12,500 km²" = "#FB6A4A",
+  "Hex ~5 km²"     = "#67000D",
+  "Hex ~36 km²"     = "#A50F15",
+  "Hex ~250 km²"    = "#CB181D",
+  "Hex ~1800 km²"    = "#EF3B2C",
+  "Hex ~12,500 km²" = "#FB6A4A",
   "Ecoregion"      = "darkblue",
   "Year"           = "gold",
   "Survey"         = "#8B4513",
@@ -892,10 +892,10 @@ make_map_points <- function(sf_obj, title) {
     ylab(NULL)
 }
 
-p7 <- make_map_points(re_res7_sf, "Hexagon area: ~25 km²")
-p6 <- make_map_points(re_res6_sf, "Hexagon area: ~90 km²")
+p7 <- make_map_points(re_res7_sf, "Hexagon area: ~5 km²")
+p6 <- make_map_points(re_res6_sf, "Hexagon area: ~36 km²")
 p5 <- make_map3(re_res5_sf, "Hexagon area: ~250 km²")
-p4 <- make_map3(re_res4_sf, "Hexagon area: ~750 km²")
+p4 <- make_map3(re_res4_sf, "Hexagon area: ~1800 km²")
 p3 <- make_map3(re_res3_sf, "Hexagon area: ~12,500 km²")
 
 
