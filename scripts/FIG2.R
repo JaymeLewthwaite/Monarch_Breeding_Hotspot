@@ -258,7 +258,7 @@ hex_summary_plot<-ggplot(hex_summary,
   theme_bw(base_size = 13)
 
 ggsave("diagnostics_and_checks/Plot - Number of points per hexagon.png",
-       plot   = hex_summary,
+       plot   = hex_summary_plot,
        width  = 30,
        height = 20,
        dpi    = 300,
