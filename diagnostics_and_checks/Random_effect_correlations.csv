@@ -1,9 +1,9 @@
 "Random effect","Number of levels","Correlation"
-"~5 km2 grid",2251,0.95
-"~36 km2 grid",1716,0.95
-"~250 km2 grid",1100,0.95
-"~1800 km2 grid",572,0.96
-"~12,500 km2 grid",248,0.96
-"Survey ID",3580,0.99
-"Ecoregion",61,0.99
+"~5 km2 grid",2169,0.96
+"~36 km2 grid",1652,0.96
+"~250 km2 grid",1050,0.96
+"~1800 km2 grid",540,0.97
+"~12,500 km2 grid",230,0.96
+"Survey ID",3463,0.99
+"Ecoregion",52,0.97
 "Year of sampling",10,1
