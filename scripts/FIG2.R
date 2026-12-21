@@ -26,19 +26,22 @@ library(bbmle)
 
 data <- read.csv("breeding_df.csv")
 
-# re-organize to have the grid cells at the beginning of the dataset.
-# remove info on locality, country etc
-data <- data[, c(1, 49, 2, 50, 51, 3:48)]
-data <- data[, -c(9, 10, 11)]
-
 # remove locations with 0 counts for the stems, as it breaks the offset term
 data <- subset(
   data,
+  Population %in%  c("East") &
   !is.na(LarvaeCount) &
     !is.na(StemCount) &
     StemCount > 0 &
     !is.na(YearCollected) &
-    !is.na(Ecoregion))
+    !is.na(Ecoregion),
+  select = -Population)
+
+
+# re-organize to have the grid cells at the beginning of the dataset.
+# remove info on locality, country etc
+data <- data[, c(1, 49, 25, 50, 51, 2:48)]
+data <- data[, -c(9, 10, 11)]
 
 ## open map for crs
 grid_50 <- st_read("grid_50km/grid_50km.shp")
@@ -160,12 +163,12 @@ points$hex_id_res4 <- points$h3_res4
 points$hex_id_res3 <- points$h3_res3
 
 # generate data for analysis
-data_model <- st_drop_geometry(points[,c(1:4,13:16,44,50:54)])
+data_model <- st_drop_geometry(points[,c(1:4,13:16,44,51:55)])
 
 # Extract latitude from the geometry before dropping it
 points$latitude <- st_coordinates(points)[, 2]
 
-data_model <- st_drop_geometry(points[, c(1:4, 13:16, 44, 50:54)]) |>
+data_model <- st_drop_geometry(points[, c(1:4, 13:16, 44, 51:55)]) |>
   bind_cols(latitude = points$latitude)
 
 # replace larval counts and milkweed stems 
@@ -1099,13 +1102,6 @@ final_plot_tagged <- cowplot::ggdraw(final_plot) +
     hjust = 0,
     vjust = 1
   )
-
-# ggsave("FIG2.png",
-#        plot   = final_plot,
-#        width  = 30,
-#        height = 20,
-#        dpi    = 300,
-#        bg     = "white")
 
 ggsave("FIG2.png",
   plot = final_plot_tagged,
