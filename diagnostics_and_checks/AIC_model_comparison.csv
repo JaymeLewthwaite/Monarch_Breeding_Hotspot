@@ -1,5 +1,5 @@
 "Model","AIC","Delta AIC","df","AICw"
-"Negative binomial",17258.5,0,15,"0.73"
-"Negative binomial with zero inflation",17260.5,2,16,"0.27"
-"Poisson",17357.4,98.9,14,"< 0.01"
-"Poisson with zero inflation",NA,NA,15,NA
+"Negative binomial",16883,0,15,"0.73"
+"Negative binomial with zero inflation",16885,2,16,"0.27"
+"Poisson",16974.8,91.8,14,"< 0.01"
+"Poisson with zero inflation",17103.1,220.2,15,"< 0.01"
