@@ -931,7 +931,7 @@ phist <- ggplot(pred_df, aes(x = pred_count)) +
   labs(x = "Predicted Monarch butterfly larvae per 100 stems", y = "Number of survey locations") +
   theme_minimal(base_size = 14) +
   theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold")) +
-  geom_vline(xintercept = 10.9, colour = "black",linetype = "dashed",linewidth = 1.2)
+  geom_vline(xintercept = 11.3, colour = "black",linetype = "dashed",linewidth = 1.2)
 
 
 # final_plot <- (p7 + p6 + p5) / (p4 + p3 + phist) +
